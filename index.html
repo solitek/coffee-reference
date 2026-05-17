@@ -18,7 +18,7 @@
       <a href="#grind"  class="flex-none px-5 py-2 rounded-lg bg-amber-500 text-zinc-950 font-black text-base leading-none">Grind</a>
       <a href="#v60"    class="flex-none px-5 py-2 rounded-lg bg-zinc-800 text-zinc-100 font-black text-base leading-none">V60</a>
       <a href="#switch" class="flex-none px-5 py-2 rounded-lg bg-zinc-800 text-zinc-100 font-black text-base leading-none">Switch</a>
-      <a href="#aiden"  class="flex-none px-5 py-2 rounded-lg bg-zinc-800 text-zinc-100 font-black text-base leading-none">Aiden</a>
+      <a href="#aeropress" class="flex-none px-5 py-2 rounded-lg bg-zinc-800 text-zinc-100 font-black text-base leading-none">AeroPress</a>
     </div>
   </nav>
 
@@ -32,187 +32,303 @@
 
     <!-- ═══════════════════════════════ GRIND ═══════════════════════════════ -->
     <section id="grind" class="mb-14">
-      <h2 class="text-3xl font-black text-amber-400 mb-1">Grind Size</h2>
-      <p class="text-zinc-400 text-base mb-5">Comandante C40 · ≈ 30 µm per click · all values approximate</p>
+      <h2 class="text-3xl font-black text-amber-400 mb-4">Grind Size</h2>
 
-      <!-- Range bands -->
-      <div class="space-y-2 mb-6">
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3">
-          <span class="text-2xl font-black text-white w-20 shrink-0">8–12</span>
-          <div>
-            <div class="font-bold text-lg text-white leading-tight">Espresso</div>
-            <div class="text-zinc-400 text-sm">240–360 µm · very fine, clumps easily</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3">
-          <span class="text-2xl font-black text-white w-20 shrink-0">12–16</span>
-          <div>
-            <div class="font-bold text-lg text-white leading-tight">Moka / AeroPress fine</div>
-            <div class="text-zinc-400 text-sm">360–480 µm</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3">
-          <span class="text-2xl font-black text-white w-20 shrink-0">16–20</span>
-          <div>
-            <div class="font-bold text-lg text-white leading-tight">AeroPress medium</div>
-            <div class="text-zinc-400 text-sm">480–600 µm · good for inverted or pressure</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3 ring-2 ring-amber-500/40">
-          <span class="text-2xl font-black text-amber-400 w-20 shrink-0">20–26</span>
-          <div>
-            <div class="font-bold text-lg text-amber-300 leading-tight">V60 / Switch</div>
-            <div class="text-zinc-400 text-sm">600–780 µm · light roast skew finer</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3">
-          <span class="text-2xl font-black text-white w-20 shrink-0">26–32</span>
-          <div>
-            <div class="font-bold text-lg text-white leading-tight">Chemex / Kalita</div>
-            <div class="text-zinc-400 text-sm">780–960 µm</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3">
-          <span class="text-2xl font-black text-white w-20 shrink-0">32–38</span>
-          <div>
-            <div class="font-bold text-lg text-white leading-tight">French Press</div>
-            <div class="text-zinc-400 text-sm">960–1140 µm · coarse, chunky</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 bg-zinc-900 rounded-xl px-4 py-3">
-          <span class="text-2xl font-black text-white w-20 shrink-0">38–44</span>
-          <div>
-            <div class="font-bold text-lg text-white leading-tight">Cold Brew</div>
-            <div class="text-zinc-400 text-sm">1140–1320 µm · extra coarse</div>
-          </div>
-        </div>
+      <!-- Grinder picker -->
+      <div class="flex gap-2 mb-6">
+        <button data-gbtn="c40"    onclick="setGrinder('c40')"    class="grind-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-amber-500 text-zinc-950">C40</button>
+        <button data-gbtn="pietro" onclick="setGrinder('pietro')" class="grind-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-zinc-800 text-zinc-300">Pietro</button>
+        <button data-gbtn="eureka" onclick="setGrinder('eureka')" class="grind-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-zinc-800 text-zinc-300">Eureka Filtro</button>
       </div>
 
-      <!-- Micron lookup table -->
-      <h3 class="text-xl font-black text-zinc-300 mb-3">Click → µm Lookup</h3>
-      <div class="rounded-xl border border-zinc-800 overflow-hidden">
-        <table class="w-full text-left">
-          <thead>
-            <tr class="bg-zinc-800">
-              <th class="px-4 py-3 text-amber-400 font-bold text-base">Clicks</th>
-              <th class="px-4 py-3 text-amber-400 font-bold text-base">~Microns</th>
-              <th class="px-4 py-3 text-amber-400 font-bold text-base">Zone</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zinc-800">
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">8</td><td class="px-4 py-3 text-zinc-300 text-lg">240</td><td class="px-4 py-3 text-zinc-400 text-base">Espresso</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">10</td><td class="px-4 py-3 text-zinc-300 text-lg">300</td><td class="px-4 py-3 text-zinc-400 text-base">Espresso</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">12</td><td class="px-4 py-3 text-zinc-300 text-lg">360</td><td class="px-4 py-3 text-zinc-400 text-base">Espresso / Moka</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">14</td><td class="px-4 py-3 text-zinc-300 text-lg">420</td><td class="px-4 py-3 text-zinc-400 text-base">Moka</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">16</td><td class="px-4 py-3 text-zinc-300 text-lg">480</td><td class="px-4 py-3 text-zinc-400 text-base">AeroPress</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">18</td><td class="px-4 py-3 text-zinc-300 text-lg">540</td><td class="px-4 py-3 text-zinc-400 text-base">AeroPress</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">20</td><td class="px-4 py-3 text-zinc-300 text-lg">600</td><td class="px-4 py-3 text-amber-400 text-base font-bold">V60 / Switch ↓</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">22</td><td class="px-4 py-3 text-zinc-300 text-lg">660</td><td class="px-4 py-3 text-amber-400 text-base font-bold">V60 / Switch</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">24</td><td class="px-4 py-3 text-zinc-300 text-lg">720</td><td class="px-4 py-3 text-amber-400 text-base font-bold">V60 / Switch ↑</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">26</td><td class="px-4 py-3 text-zinc-300 text-lg">780</td><td class="px-4 py-3 text-zinc-400 text-base">Chemex</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">28</td><td class="px-4 py-3 text-zinc-300 text-lg">840</td><td class="px-4 py-3 text-zinc-400 text-base">Chemex</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">30</td><td class="px-4 py-3 text-zinc-300 text-lg">900</td><td class="px-4 py-3 text-zinc-400 text-base">Chemex / FP</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">32</td><td class="px-4 py-3 text-zinc-300 text-lg">960</td><td class="px-4 py-3 text-zinc-400 text-base">French Press</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-mono font-bold text-lg">36</td><td class="px-4 py-3 text-zinc-300 text-lg">1080</td><td class="px-4 py-3 text-zinc-400 text-base">French Press</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-mono font-bold text-lg">40</td><td class="px-4 py-3 text-zinc-300 text-lg">1200</td><td class="px-4 py-3 text-zinc-400 text-base">Cold Brew</td></tr>
-          </tbody>
-        </table>
+      <!-- Grind level cards -->
+      <div class="space-y-2">
+
+        <div class="flex items-center gap-4 bg-zinc-900 rounded-xl px-4 py-4">
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-xl text-white leading-tight">Espresso</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span data-g="c40"    class="font-black text-3xl text-amber-400">8–10</span>
+            <span data-g="pietro" class="font-black text-3xl text-amber-400 hidden">1.0–2.0</span>
+            <span data-g="eureka" class="font-black text-3xl text-amber-400 hidden">3–8</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-zinc-900 rounded-xl px-4 py-4">
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-xl text-white leading-tight">Fine</div>
+            <div class="text-zinc-400 text-sm mt-0.5">competition pour over</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span data-g="c40"    class="font-black text-3xl text-amber-400">15–17</span>
+            <span data-g="pietro" class="font-black text-3xl text-amber-400 hidden">4.0–5.0</span>
+            <span data-g="eureka" class="font-black text-3xl text-amber-400 hidden">93–96</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-zinc-900 rounded-xl px-4 py-4">
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-xl text-white leading-tight">Medium Fine</div>
+            <div class="text-zinc-400 text-sm mt-0.5">light roast pour over</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span data-g="c40"    class="font-black text-3xl text-amber-400">18–20</span>
+            <span data-g="pietro" class="font-black text-3xl text-amber-400 hidden">5.0–5.5</span>
+            <span data-g="eureka" class="font-black text-3xl text-amber-400 hidden">97–99</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-zinc-900 rounded-xl px-4 py-4 ring-2 ring-amber-500/30">
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-xl text-amber-300 leading-tight">Medium</div>
+            <div class="text-zinc-400 text-sm mt-0.5">co-ferment · Switch sweet spot</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span data-g="c40"    class="font-black text-3xl text-amber-400">20–22</span>
+            <span data-g="pietro" class="font-black text-3xl text-amber-400 hidden">5.5–6.5</span>
+            <span data-g="eureka" class="font-black text-3xl text-amber-400 hidden">00–04</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-zinc-900 rounded-xl px-4 py-4">
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-xl text-white leading-tight">Medium Coarse</div>
+            <div class="text-zinc-400 text-sm mt-0.5">Aiden · filter</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span data-g="c40"    class="font-black text-3xl text-amber-400">24–26</span>
+            <span data-g="pietro" class="font-black text-3xl text-amber-400 hidden">6.5–7.5</span>
+            <span data-g="eureka" class="font-black text-3xl text-amber-400 hidden">05–10</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-zinc-900 rounded-xl px-4 py-4">
+          <div class="flex-1 min-w-0">
+            <div class="font-black text-xl text-white leading-tight">Coarse</div>
+            <div class="text-zinc-400 text-sm mt-0.5">cold brew · long immersion</div>
+          </div>
+          <div class="shrink-0 text-right">
+            <span data-g="c40"    class="font-black text-3xl text-amber-400">30–35</span>
+            <span data-g="pietro" class="font-black text-3xl text-amber-400 hidden">8.0–9.0</span>
+            <span data-g="eureka" class="font-black text-3xl text-amber-400 hidden">12–15</span>
+          </div>
+        </div>
+
       </div>
     </section>
+
+    <script>
+      function setGrinder(g) {
+        document.querySelectorAll('[data-gbtn]').forEach(btn => {
+          const on = btn.dataset.gbtn === g;
+          btn.className = 'grind-btn flex-1 py-3 rounded-xl font-black text-base transition-colors '
+            + (on ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-800 text-zinc-300');
+        });
+        document.querySelectorAll('[data-g]').forEach(el => {
+          el.classList.toggle('hidden', el.dataset.g !== g);
+        });
+      }
+    </script>
 
     <!-- ═══════════════════════════════ V60 ═══════════════════════════════ -->
     <section id="v60" class="mb-14">
-      <h2 class="text-3xl font-black text-amber-400 mb-1">Hario V60</h2>
-      <p class="text-zinc-400 text-lg mb-5">Percolation · 1 cup · ~3 min</p>
+      <h2 class="text-3xl font-black text-amber-400 mb-4">Hario V60</h2>
 
-      <!-- Params -->
-      <div class="grid grid-cols-3 gap-3 mb-6">
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-3xl font-black text-white">15 g</div>
-          <div class="text-zinc-400 text-sm mt-1">coffee</div>
-        </div>
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-3xl font-black text-white">250 g</div>
-          <div class="text-zinc-400 text-sm mt-1">water</div>
-        </div>
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-3xl font-black text-white">93°C</div>
-          <div class="text-zinc-400 text-sm mt-1">off-boil light</div>
-        </div>
+      <!-- Recipe picker -->
+      <div class="flex gap-2 mb-6">
+        <button data-vbtn="triplet"  onclick="setV60('triplet')"  class="v60-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-amber-500 text-zinc-950">Triplet</button>
+        <button data-vbtn="hoffmann" onclick="setV60('hoffmann')" class="v60-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-zinc-800 text-zinc-300">Hoffmann</button>
       </div>
 
-      <div class="bg-zinc-900 rounded-xl px-4 py-3 mb-6 flex items-center gap-3">
-        <span class="text-amber-400 font-black text-lg shrink-0">Grind</span>
-        <span class="text-white text-xl font-bold">22–24 clicks</span>
-        <span class="text-zinc-500 text-base">· finer for light roast</span>
-      </div>
+      <!-- ── TRIPLET ── -->
+      <div data-v="triplet">
 
-      <!-- Steps -->
-      <div class="space-y-3">
-
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">0</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="font-bold text-xl text-white">Rinse &amp; preheat</div>
-            <div class="text-zinc-400 text-base mt-0.5">Wet filter, dump rinse water, add ground coffee. Make a small well in the centre.</div>
+        <!-- Params -->
+        <div class="grid grid-cols-3 gap-3 mb-3">
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">15 g</div>
+            <div class="text-zinc-400 text-sm mt-1">coffee</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">250 g</div>
+            <div class="text-zinc-400 text-sm mt-1">water</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">205°F</div>
+            <div class="text-zinc-400 text-sm mt-1">96°C</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Grind</span>
+            <span class="text-white font-bold">Medium · 20–22 clicks</span>
+          </div>
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Ratio</span>
+            <span class="text-white font-bold">1 : 16.7</span>
           </div>
         </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">1</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="flex items-baseline gap-2">
-              <div class="font-black text-2xl text-amber-400">0:00</div>
-              <div class="font-bold text-xl text-white">Bloom — 45 g</div>
+        <!-- Steps -->
+        <div class="space-y-3">
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">0</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Rinse &amp; preheat</div>
+              <div class="text-zinc-400 text-base mt-0.5">Wet filter, dump rinse water, add ground coffee.</div>
             </div>
-            <div class="text-zinc-400 text-base mt-0.5">Pour 45 g (3× coffee) in a tight spiral. Swirl the brewer gently. Let bloom until 0:45.</div>
           </div>
-        </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">2</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="flex items-baseline gap-2">
-              <div class="font-black text-2xl text-amber-400">0:45</div>
-              <div class="font-bold text-xl text-white">First pour — 150 g</div>
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">1</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:00</div>
+                <div class="font-bold text-xl text-white">Bloom — 45 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Pour efficiently in a spiral. Let it bloom until <span class="text-white font-bold">0:45</span>.</div>
             </div>
-            <div class="text-zinc-400 text-base mt-0.5">Slow spiral from centre out. Reach 150 g by 1:15. Keep the bed saturated.</div>
           </div>
-        </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">3</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="flex items-baseline gap-2">
-              <div class="font-black text-2xl text-amber-400">1:15</div>
-              <div class="font-bold text-xl text-white">Second pour — 250 g</div>
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">2</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:45</div>
+                <div class="font-bold text-xl text-white">First pour — 150 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Smooth, steady spirals with a vertical stream to gently agitate the bed.</div>
+              <div class="text-zinc-500 text-sm mt-1.5 italic">Fast draw-down? Add another pour to 200 g.</div>
             </div>
-            <div class="text-zinc-400 text-base mt-0.5">Continue slow spiral to 250 g. Finish by 1:45.</div>
           </div>
-        </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">4</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="flex items-baseline gap-2">
-              <div class="font-black text-2xl text-amber-400">1:45</div>
-              <div class="font-bold text-xl text-white">Swirl &amp; wait</div>
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">3</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">1:15</div>
+                <div class="font-bold text-xl text-white">Second pour — 250 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Steady centre pour to 250 g. One gentle swirl immediately after, then let drain completely. Target <span class="text-white font-bold">3:00</span>.</div>
             </div>
-            <div class="text-zinc-400 text-base mt-0.5">Gentle swirl to level the bed. Let draw-down finish — target <span class="text-white font-bold">3:00–3:30</span>.</div>
+          </div>
+
+        </div>
+
+        <div class="mt-5 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          <div class="font-bold text-base text-zinc-300 mb-1">Dial-in notes</div>
+          <ul class="text-zinc-400 text-base space-y-1 list-disc list-inside">
+            <li>Too fast / sour → grind finer or pour slower, add additional 2nd pour</li>
+            <li>Too slow / bitter → grind coarser or pour faster</li>
+            <li>Flat &amp; muddy → level bed better, swirl harder</li>
+          </ul>
+        </div>
+
+      </div><!-- /triplet -->
+
+      <!-- ── HOFFMANN ── -->
+      <div data-v="hoffmann" class="hidden">
+
+        <!-- Params -->
+        <div class="grid grid-cols-3 gap-3 mb-3">
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">15 g</div>
+            <div class="text-zinc-400 text-sm mt-1">coffee</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">250 g</div>
+            <div class="text-zinc-400 text-sm mt-1">water</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">93°C</div>
+            <div class="text-zinc-400 text-sm mt-1">200°F</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Grind</span>
+            <span class="text-white font-bold">Med-fine · 22–24 clicks</span>
+          </div>
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Ratio</span>
+            <span class="text-white font-bold">1 : 16.7</span>
           </div>
         </div>
 
-      </div>
+        <!-- Steps -->
+        <div class="space-y-3">
 
-      <div class="mt-5 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
-        <div class="font-bold text-base text-zinc-300 mb-1">Dial-in notes</div>
-        <ul class="text-zinc-400 text-base space-y-1 list-disc list-inside">
-          <li>Too fast / sour → grind finer or pour slower</li>
-          <li>Too slow / bitter → grind coarser or pour faster</li>
-          <li>Flat &amp; muddy → level bed better, swirl harder</li>
-        </ul>
-      </div>
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">0</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Rinse &amp; preheat</div>
+              <div class="text-zinc-400 text-base mt-0.5">Rinse filter thoroughly. Discard rinse water, add coffee, make a small well in the centre.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">1</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:00</div>
+                <div class="font-bold text-xl text-white">Bloom — 50 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Pour 50 g (≈ 3× coffee) in a tight spiral — get every ground wet. Immediately swirl the brewer to ensure full saturation. Wait until <span class="text-white font-bold">0:45</span>.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">2</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:45</div>
+                <div class="font-bold text-xl text-white">Continuous pour — 250 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Pour the remaining 200 g in slow, overlapping spirals — never let the bed go dry. Keep a steady pace; aim to reach 250 g by <span class="text-white font-bold">1:30</span>.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">3</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">1:30</div>
+                <div class="font-bold text-xl text-white">Swirl &amp; drain</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Give the brewer a gentle swirl (Rao spin) to level the bed and knock grounds off the walls. Set it down and do not touch again. Target draw-down finish: <span class="text-white font-bold">3:00–3:30</span>.</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-5 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
+          <div class="font-bold text-base text-zinc-300 mb-1">Dial-in notes</div>
+          <ul class="text-zinc-400 text-base space-y-1 list-disc list-inside">
+            <li>Too fast / sour → grind finer, pour more slowly</li>
+            <li>Too slow / bitter → grind coarser, pour faster</li>
+            <li>Uneven bed after drain → swirl harder right after the pour</li>
+            <li>Light roast tasting flat → bump temp to 96°C / 205°F</li>
+          </ul>
+        </div>
+
+      </div><!-- /hoffmann -->
+
     </section>
+
+    <script>
+      function setV60(r) {
+        document.querySelectorAll('[data-vbtn]').forEach(btn => {
+          const on = btn.dataset.vbtn === r;
+          btn.className = 'v60-btn flex-1 py-3 rounded-xl font-black text-base transition-colors '
+            + (on ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-800 text-zinc-300');
+        });
+        document.querySelectorAll('[data-v]').forEach(el => {
+          el.classList.toggle('hidden', el.dataset.v !== r);
+        });
+      }
+    </script>
 
     <!-- ═══════════════════════════════ SWITCH ═══════════════════════════════ -->
     <section id="switch" class="mb-14">
@@ -304,111 +420,251 @@
       </div>
     </section>
 
-    <!-- ═══════════════════════════════ AIDEN ═══════════════════════════════ -->
-    <section id="aiden" class="mb-14">
-      <h2 class="text-3xl font-black text-amber-400 mb-1">Fellow Aiden</h2>
-      <p class="text-zinc-400 text-lg mb-5">Flat-bed drip · full carafe · ~6 min</p>
+    <!-- ═══════════════════════════════ AEROPRESS ═══════════════════════════════ -->
+    <section id="aeropress" class="mb-14">
+      <h2 class="text-3xl font-black text-amber-400 mb-4">AeroPress</h2>
 
-      <!-- Params -->
-      <div class="grid grid-cols-2 gap-3 mb-3">
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-3xl font-black text-white">60 g</div>
-          <div class="text-zinc-400 text-sm mt-1">coffee (full pot)</div>
-        </div>
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-3xl font-black text-white">1000 g</div>
-          <div class="text-zinc-400 text-sm mt-1">water · 1:16.7</div>
-        </div>
-      </div>
-      <div class="grid grid-cols-2 gap-3 mb-6">
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-2xl font-black text-white">200°F / 93°C</div>
-          <div class="text-zinc-400 text-sm mt-1">medium roast</div>
-        </div>
-        <div class="bg-zinc-900 rounded-xl p-4 text-center">
-          <div class="text-2xl font-black text-white">205°F / 96°C</div>
-          <div class="text-zinc-400 text-sm mt-1">light roast</div>
-        </div>
+      <!-- Recipe picker -->
+      <div class="flex gap-2 mb-6">
+        <button data-abtn="standard" onclick="setAero('standard')" class="aero-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-amber-500 text-zinc-950">Standard</button>
+        <button data-abtn="gagne"    onclick="setAero('gagne')"    class="aero-btn flex-1 py-3 rounded-xl font-black text-base transition-colors bg-zinc-800 text-zinc-300">Gagné 10</button>
       </div>
 
-      <div class="bg-zinc-900 rounded-xl px-4 py-3 mb-6 flex items-center gap-3">
-        <span class="text-amber-400 font-black text-lg shrink-0">Grind</span>
-        <span class="text-white text-xl font-bold">24–28 clicks</span>
-        <span class="text-zinc-500 text-base">· slightly coarser than V60</span>
-      </div>
+      <!-- ── STANDARD ── -->
+      <div data-a="standard">
 
-      <!-- Scaling table -->
-      <h3 class="text-xl font-black text-zinc-300 mb-3">Quick Scale</h3>
-      <div class="rounded-xl border border-zinc-800 overflow-hidden mb-6">
-        <table class="w-full text-left">
-          <thead>
-            <tr class="bg-zinc-800">
-              <th class="px-4 py-3 text-amber-400 font-bold text-base">Coffee</th>
-              <th class="px-4 py-3 text-amber-400 font-bold text-base">Water</th>
-              <th class="px-4 py-3 text-amber-400 font-bold text-base">Bloom</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-zinc-800">
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-bold text-xl">20 g</td><td class="px-4 py-3 text-zinc-300 text-xl">340 g</td><td class="px-4 py-3 text-zinc-400 text-lg">40 g</td></tr>
-            <tr class="bg-zinc-950"><td class="px-4 py-3 font-bold text-xl">40 g</td><td class="px-4 py-3 text-zinc-300 text-xl">670 g</td><td class="px-4 py-3 text-zinc-400 text-lg">80 g</td></tr>
-            <tr class="bg-zinc-900"><td class="px-4 py-3 font-bold text-xl">60 g</td><td class="px-4 py-3 text-zinc-300 text-xl">1000 g</td><td class="px-4 py-3 text-zinc-400 text-lg">120 g</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Steps -->
-      <div class="space-y-3">
-
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">1</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="font-bold text-xl text-white">Load &amp; set temp</div>
-            <div class="text-zinc-400 text-base mt-0.5">Rinse filter. Add ground coffee. Fill reservoir. Set temperature. Enable bloom mode.</div>
+        <!-- Params -->
+        <div class="grid grid-cols-3 gap-3 mb-3">
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">15 g</div>
+            <div class="text-zinc-400 text-sm mt-1">coffee</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">240 g</div>
+            <div class="text-zinc-400 text-sm mt-1">water</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">93°C</div>
+            <div class="text-zinc-400 text-sm mt-1">200°F</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Grind</span>
+            <span class="text-white font-bold">Med-fine · 18–20 clicks</span>
+          </div>
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Ratio</span>
+            <span class="text-white font-bold">1 : 16 · Filter cap</span>
           </div>
         </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">2</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="flex items-baseline gap-2">
-              <div class="font-black text-2xl text-amber-400">0:00</div>
-              <div class="font-bold text-xl text-white">Bloom — 2× coffee weight</div>
+        <!-- Steps -->
+        <div class="space-y-3">
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">0</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Prep the cap</div>
+              <div class="text-zinc-400 text-base mt-0.5">Place a paper filter in the Flow Control Cap. Rinse with hot water to remove paper taste and pre-heat. Screw firmly onto the chamber.</div>
             </div>
-            <div class="text-zinc-400 text-base mt-0.5">Aiden saturates the bed. Bloom pause: <span class="text-white font-bold">45–60 sec</span>. Grounds should look domed and bubbling.</div>
           </div>
-        </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">3</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="flex items-baseline gap-2">
-              <div class="font-black text-2xl text-amber-400">~1:00</div>
-              <div class="font-bold text-xl text-white">Main brew</div>
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">1</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Set up right-side up</div>
+              <div class="text-zinc-400 text-base mt-0.5">Place AeroPress directly on your mug or server. Add 15 g coffee and tare your scale.</div>
             </div>
-            <div class="text-zinc-400 text-base mt-0.5">Machine continues automatically. Target draw-down finish: <span class="text-white font-bold">5:30–6:30</span> for a full pot.</div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">2</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:00</div>
+                <div class="font-bold text-xl text-white">Pour — 240 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Pour all 240 g quickly and evenly, ensuring every ground is wet.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">3</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Stir</div>
+              <div class="text-zinc-400 text-base mt-0.5">Stir gently back and forth <span class="text-white font-bold">5–6 times</span> to break up clumps and ensure even extraction.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">4</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Steep — seal &amp; wait</div>
+              <div class="text-zinc-400 text-base mt-0.5">Insert the plunger a few mm to lock in heat. Let sit undisturbed until <span class="text-white font-bold">2:00</span>.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">5</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">2:00</div>
+                <div class="font-bold text-xl text-white">Swirl &amp; reseal</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Pull the plunger out, give the chamber a gentle swirl to wash down grounds on the sides, and reinsert the plunger.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">6</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">2:15</div>
+                <div class="font-bold text-xl text-white">Press — slow &amp; steady</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Begin a slow, controlled plunge. Take ~30 sec. Stop at the <span class="text-white font-bold">hiss</span> — target <span class="text-white font-bold">2:45</span>.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /standard -->
+
+      <!-- ── GAGNÉ 10 ── -->
+      <div data-a="gagne" class="hidden">
+
+        <!-- Params -->
+        <div class="grid grid-cols-3 gap-3 mb-3">
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">18 g</div>
+            <div class="text-zinc-400 text-sm mt-1">coffee</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">250–260 g</div>
+            <div class="text-zinc-400 text-sm mt-1">water</div>
+          </div>
+          <div class="bg-zinc-900 rounded-xl p-4 text-center">
+            <div class="text-3xl font-black text-white">95–100°C</div>
+            <div class="text-zinc-400 text-sm mt-1">203–212°F</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Grind</span>
+            <span class="text-white font-bold">Medium · 20–22 clicks</span>
+          </div>
+          <div class="bg-zinc-900 rounded-xl px-4 py-3 flex items-center gap-2">
+            <span class="text-amber-400 font-black text-base shrink-0">Ratio</span>
+            <span class="text-white font-bold">~1 : 14 · Filter cap</span>
           </div>
         </div>
 
-        <div class="step-grid">
-          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">4</div>
-          <div class="bg-zinc-900 rounded-xl px-4 py-3">
-            <div class="font-bold text-xl text-white">Check bed &amp; serve</div>
-            <div class="text-zinc-400 text-base mt-0.5">Flat, even bed = good extraction. Dome or channel = adjust grind or dose.</div>
-          </div>
+        <div class="bg-zinc-800 rounded-xl px-4 py-2 mb-5 text-center">
+          <span class="text-amber-400 font-black text-sm tracking-widest uppercase">10-minute steep</span>
+          <span class="text-zinc-400 text-sm ml-2">· boiling water extracts more from light roasts over long steep</span>
         </div>
 
-      </div>
+        <!-- Steps -->
+        <div class="space-y-3">
 
-      <div class="mt-5 bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3">
-        <div class="font-bold text-base text-zinc-300 mb-1">Aiden tips</div>
-        <ul class="text-zinc-400 text-base space-y-1 list-disc list-inside">
-          <li>Flow rate 2 &amp; 3 work well for most recipes; 4 for very coarse grinds</li>
-          <li>Use the Fellow app to save and repeat profiles</li>
-          <li>Target brew time &lt; 6 min — if longer, grind coarser</li>
-          <li>Keep the showerhead clean — scale = uneven extraction</li>
-        </ul>
-      </div>
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">0</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Setup</div>
+              <div class="text-zinc-400 text-base mt-0.5">Lock Flow Control Cap. Place upright on server. Add 18 g coffee, shake to level the bed.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">1</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:00</div>
+                <div class="font-bold text-xl text-white">Pour — 250–260 g</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Pour all water aggressively in circular motions to wet everything quickly.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">2</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Strict stir — straight lines</div>
+              <div class="text-zinc-400 text-base mt-0.5">Stir back and forth in a <span class="text-white font-bold">straight line</span> (not circles) from bottom to top for ~10 sec. Creates a uniform slurry.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">3</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">0:15</div>
+                <div class="font-bold text-xl text-white">Seal &amp; swirl</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Insert plunger a few mm to seal. Pick up the whole assembly and swirl thoroughly to wash any high-and-dry grounds off the walls.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">4</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="font-bold text-xl text-white">Long wait</div>
+              <div class="text-zinc-400 text-base mt-0.5">Walk away. Let it steep undisturbed.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">5</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">5:00</div>
+                <div class="font-bold text-xl text-white">Mid-steep swirl</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Remove plunger, swirl the AeroPress thoroughly to level the settling bed, reinsert plunger.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">6</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">9:00</div>
+                <div class="font-bold text-xl text-white">Incredibly slow press</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Begin an extremely gentle plunge. Take a full <span class="text-white font-bold">60–90 seconds</span> to reach the bottom.</div>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-zinc-950 font-black text-lg shrink-0">7</div>
+            <div class="bg-zinc-900 rounded-xl px-4 py-3">
+              <div class="flex items-baseline gap-2">
+                <div class="font-black text-2xl text-amber-400">10:30</div>
+                <div class="font-bold text-xl text-white">Stop at the hiss &amp; serve</div>
+              </div>
+              <div class="text-zinc-400 text-base mt-0.5">Stop pressing the moment you hear the hiss. Swirl your carafe to aerate. Cup has cooled to a perfect drinking temp — sweet, complex, and syrupy.</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- /gagne -->
+
     </section>
+
+    <script>
+      function setAero(r) {
+        document.querySelectorAll('[data-abtn]').forEach(btn => {
+          const on = btn.dataset.abtn === r;
+          btn.className = 'aero-btn flex-1 py-3 rounded-xl font-black text-base transition-colors '
+            + (on ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-800 text-zinc-300');
+        });
+        document.querySelectorAll('[data-a]').forEach(el => {
+          el.classList.toggle('hidden', el.dataset.a !== r);
+        });
+      }
+    </script>
 
     <!-- Footer -->
     <footer class="text-center text-zinc-600 text-sm pb-4">
@@ -420,4 +676,3 @@
 
 </body>
 </html>
-```
